@@ -1,0 +1,165 @@
+---
+import FooterMain from "../components/shared/footerMain.astro";
+import NavBar from "../components/shared/navBar.astro";
+import SocialFav from "../components/shared/socialFav.astro";
+import Layout from "../layout/Layout.astro";
+import Proyectos from "./proyectos/proyectos.astro";
+import SobreMi from "./sobreMi/sobreMi.astro";
+import { PAGES_SEO } from "../config/seo";
+import Swiper from "../components/shared/swiper.astro";
+
+const { title, description, keywords, image } = PAGES_SEO.home;
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={keywords}
+  image={image}
+>
+  <div
+    class="flex flex-col mt-20 md:mt-32 lg:mt-44 gap-6 md:gap-8 lg:gap-10 items-center w-full px-4 md:px-6 lg:px-8"
+  >
+    <NavBar />
+    <section id="inicio" class="flex flex-col justify-center align-middle w-full">
+      <div
+        class="w-full max-w-4xl mx-auto flex flex-col flex-wrap text-center items-center gap-3 md:gap-4 px-4"
+      >
+        <h1
+          class="text-[#F9FAFB] [text-shadow:0_4px_6px_#3B82F6] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold"
+        >
+          Hola! soy Roberto
+        </h1>
+
+        <div class="h-16 sm:h-20 flex justify-center items-center w-full">
+          <div class="typewriter-container w-full max-w-md mx-auto">
+            <h2
+              class="text-[#3B82F6] text-base sm:text-xl md:text-2xl lg:text-3xl text-center font-bold typewriter-text"
+              aria-label="Desarrollador Frontend"
+            >
+              Desarrollador Frontend...
+            </h2>
+          </div>
+        </div>
+
+        <p
+          class="text-white text-sm sm:text-base md:text-lg lg:text-xl font-bold max-w-2xl px-4"
+        >
+          Explora mis proyectos, conoce un poco más sobre mí y, si deseas
+          ponerte en contacto, ¡estoy a solo un mensaje de distancia!
+        </p>
+      </div>
+
+      <aside class="flex justify-center mt-6 md:mt-8 items-center">
+        <a
+          href="/Roberto-Romero.pdf"
+          download
+          class="bg-[#2563EB] w-40 sm:w-44 md:w-48 lg:w-52 h-10 sm:h-11 rounded-4xl shadow-[3px_3px_0_#1E40AF]
+          hover:bg-[#1D4ED8] hover:scale-105 hover:shadow-[1px_1px_0_#1E40AF]
+          hover:translate-x-0.5 hover:translate-y-0.5
+          transition-all duration-200 text-white font-bold cursor-pointer text-sm sm:text-base
+          flex items-center justify-center"
+          aria-label="Descargar currículum en formato PDF"
+        >
+          Curriculum
+        </a>
+      </aside>
+    </section>
+
+    <!-- Sección de SocialFav - centrada en móvil -->
+    <section class="w-full" aria-label="Enlaces a redes sociales">
+      <div class="social-container w-full flex justify-center items-center">
+        <div class="w-full max-w-md mx-auto">
+          <SocialFav />
+        </div>
+      </div>
+    </section>
+    <!-- <section>
+      <Swiper/>
+    </section> -->
+
+    <section id="Sobre-mi">
+      <SobreMi />
+    </section>
+
+    <section id="Proyectos">
+      <Proyectos />
+    </section>
+
+    <footer class="h-auto md:h-36 w-full">
+      <FooterMain />
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  /* Estilos base */
+  .typewriter-container {
+    display: inline-block;
+    width: 100%;
+  }
+
+  .typewriter-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #3b82f6;
+    display: inline-block;
+    animation: typewriter 10s steps(30, end) infinite;
+    width: 0;
+    max-width: 100%;
+  }
+
+  @keyframes typewriter {
+    0%,
+    10% {
+      width: 0;
+    }
+    30%,
+    70% {
+      width: 100%;
+    }
+    90%,
+    100% {
+      width: 0;
+    }
+  }
+
+  /* ✅ CORREGIDO: Móvil - desactiva la animación para mejor UX */
+  @media (max-width: 640px) {
+    .typewriter-text {
+      white-space: normal;
+      border-right: none;
+      animation: none;
+      width: 100%;
+    }
+  }
+
+  /* Tablet - mantiene animación pero ajustada */
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .typewriter-text {
+      animation: typewriter-tablet 10s steps(25, end) infinite;
+    }
+
+    @keyframes typewriter-tablet {
+      0%,
+      10% {
+        width: 0;
+      }
+      30%,
+      70% {
+        width: 100%;
+      }
+      90%,
+      100% {
+        width: 0;
+      }
+    }
+  }
+
+  /* Ajustes para pantallas muy pequeñas */
+  @media (max-width: 480px) {
+    .typewriter-text {
+      font-size: 0.875rem;
+    }
+  }
+</style>
