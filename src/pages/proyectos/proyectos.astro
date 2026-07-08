@@ -7,6 +7,9 @@ import ageCalculateImg from "../../../public/imagen/ageCalculateImg.webp";
 import ecommerceImg from "../../../public/imagen/ecommerceImg.webp";
 import shearchMovie from "../../../public/imagen/shearchMovie.webp";
 import animeAphi from "../../../public/imagen/animeAphi.webp";
+import imagenWeb from "../../../public/imagen/imagenweb.webp";
+import cargaTermica from "../../../public/imagen/cargatermica.webp";
+
 
 import { Icon } from "astro-icon/components";
 import { PAGES_SEO } from "../../config/seo";
@@ -64,12 +67,7 @@ const proyectos = [
     titulo: "Movie Search App",
     descripcion:
       "Buscador de películas que consume la API de OMDB. Permite buscar por título, ver detalles completos, paginación en URL y explorar películas populares.",
-    tecnologias: [
-      "React",
-      "TypeScript",
-      "TanStack Query", 
-      "React Router",
-    ],
+    tecnologias: ["React", "TypeScript", "TanStack Query", "React Router"],
     imagen: shearchMovie,
     github: "https://github.com/RoberDev96/imdbMovies",
     demo: "https://imdb-movies-teal.vercel.app/",
@@ -80,7 +78,7 @@ const proyectos = [
       "Pósters reales desde OMDB",
     ],
   },
-{
+  {
     titulo: "AnimePahe Stream",
     descripcion:
       "Plataforma de búsqueda y descarga de animes que consume API propia desplegada en Vercel con scraping de Animepahe.",
@@ -90,7 +88,7 @@ const proyectos = [
       "TanStack Query",
       "React Router",
       "Vite",
-      "TailwindCSS"
+      "TailwindCSS",
     ],
     imagen: animeAphi,
     github: "https://github.com/RoberDev96/Animepahe-frontend",
@@ -103,7 +101,52 @@ const proyectos = [
       "Diseño responsivo con TailwindCSS",
       "Backend propio con scraping vía Playwright desplegado en Vercel",
     ],
-  }
+  },
+  {
+    titulo: "Galería de Imágenes - Filtros y Edición",
+    descripcion:
+      "Aplicación web para buscar, explorar y editar imágenes usando la API de Unsplash.",
+    tecnologias: [
+      "React",
+      "TypeScript",
+      "TanStack Query",
+      "React Router v7",
+      "Vite",
+      "Tailwind CSS",
+    ],
+    imagen: imagenWeb,
+    github: "https://github.com/RoberDev96/Galeria_de_Imagenes",
+    demo: "https://galeria-de-imagenes-eight.vercel.app",
+    features: [
+      "Búsqueda de imágenes por tema usando la API de Unsplash",
+      "Paginación dinámica para navegar entre resultados",
+      "Visualización de imágenes en alta resolución",
+      "Editor de imágenes con filtros, recorte, texto y dibujo",
+      "Descarga de imágenes originales o editadas",
+      "Diseño responsive adaptable a todos los dispositivos",
+    ],
+  },
+  {
+    titulo: "Calculo de Carga Termica",
+    descripcion:
+      "Aplicación web para calcular la carga termica que tiene un local, automatizando los calculos para el diseño de sistemas HVAC",
+    tecnologias: [
+      "React",
+      "TypeScript",
+      "React Hook Form + Zod",
+      "Tailwind CSS",
+      "Recharts",
+    ],
+    imagen: cargaTermica,
+    github: "https://github.com/RoberDev96/Carga-Termica",
+    demo: "https://carga-termica.vercel.app/",
+    features: [
+      "Cálculo de carga térmica de refrigeración y calefacción por el método RTS (ASHRAE)",
+      "Transmisión por muros y ventanas con cálculo de coeficiente U según materiales",
+      "Ganancia solar por orientación (N, S, E, O) con factores de sombreado verano/invierno",
+      "Base de datos climática con más de 40 ciudades cubanas y españolas",
+    ],
+  },
 ];
 ---
 
