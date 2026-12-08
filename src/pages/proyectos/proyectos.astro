@@ -1,5 +1,4 @@
 ---
-import MainStyle from "../../components/mainStyle.astro";
 import Layout from "../../layout/Layout.astro";
 import { Icon } from "astro-icon/components";
 import { PAGES_SEO } from "../../config/seo";
@@ -14,14 +13,22 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
   description={description}
   keywords={keywords}
   image={image}
+  bodyClass="bg-[var(--unslop-color-background)]"
+  mainClass="mx-auto w-full max-w-[var(--unslop-content-max)] px-[var(--unslop-content-inset)]"
 >
   <section
     class="main mt-10 md:mt-20 flex flex-col w-full items-center px-4 md:px-6 lg:px-8"
   >
-    <MainStyle text={"Proyectos"} />
+    <header class="w-full max-w-7xl px-4 py-8 md:px-6 md:py-10">
+      <h1
+        class="max-w-[20ch] text-(length:--unslop-text-4xl) font-semibold leading-tight tracking-(--unslop-tracking-display) text-(--unslop-color-text)"
+      >
+        Proyectos
+      </h1>
+    </header>
 
     <main class="w-full max-w-7xl mx-auto mt-8 md:mt-12">
-      <p class="text-xs text-gray-500 text-right mb-2 px-4 md:px-0">
+      <p class="mb-2 px-4 text-right text-xs text-(--unslop-color-text-muted) md:px-0">
         {proyectos.length} proyectos • Última actualización: {
           fechaActualizacion
         }
@@ -32,29 +39,28 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
       >
         {
           proyectos.map((proyecto) => (
-            <div class="project-card relative flex flex-col bg-[#111828] rounded-2xl overflow-hidden shadow-[3px_3px_0_#1E40AF] hover:shadow-xl transition-all duration-300 hover:scale-[1.02] h-full">
+            <article class="project-card relative flex h-full flex-col overflow-hidden rounded-lg border border-(--unslop-color-border) bg-(--bg-card) shadow-[3px_3px_0_var(--shadow-card)] transition-colors duration-(--unslop-duration) hover:border-(--shadow-card) motion-reduce:transition-none">
               <div class="relative left-2 top-1.5 group overflow-hidden h-48 w-[95%] md:h-56 shrink-0">
                 <img
                   src={proyecto.imagen.src}
                   alt={proyecto.titulo}
-                  class="w-full h-full transition-transform duration-500 hover:scale-110"
+                  class="h-full w-full object-cover"
                 />
-                <div class="absolute inset-0 bg-[#3B82F6]/0 group-hover:bg-[#3B82F6]/20 transition-all duration-300" />
               </div>
 
               {/* Contenido */}
               <div class="p-5 md:p-6 flex flex-col grow">
-                <h3 class="text-[#F9FAFB] [text-shadow:0_4px_6px_#3B82F6] text-xl md:text-2xl font-bold mb-2">
+                <h2 class="mb-2 text-xl font-semibold tracking-tight text-(--unslop-color-text) md:text-2xl">
                   {proyecto.titulo}
-                </h3>
+                </h2>
 
-                <p class="text-gray-300 text-sm md:text-base mb-4">
+                <p class="mb-4 text-sm text-(--unslop-color-text-muted) md:text-base">
                   {proyecto.descripcion}
                 </p>
 
                 <div class="flex flex-wrap gap-2 mb-4">
                   {proyecto.tecnologias.map((tech) => (
-                    <span class="text-xs bg-[#3B82F6]/20 text-[#3B82F6] px-2 py-1 rounded-full">
+                    <span class="rounded-md border border-(--unslop-color-border) bg-(--unslop-color-interactive) px-2 py-1 text-xs text-(--unslop-color-text)">
                       {tech}
                     </span>
                   ))}
@@ -62,11 +68,11 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
 
                 {proyecto.features && (
                   <div class="mb-4">
-                    <p class="text-gray-400 text-sm mb-2">Características:</p>
-                    <ul class="text-gray-300 text-xs space-y-1">
+                    <p class="mb-2 text-sm text-(--unslop-color-text-muted)">Características:</p>
+                    <ul class="space-y-1 text-xs text-(--unslop-color-text-muted)">
                       {proyecto.features.map((feature) => (
                         <li class="flex items-center gap-1">
-                          <span class="text-[#3B82F6]">•</span> {feature}
+                          <span aria-hidden="true">•</span> {feature}
                         </li>
                       ))}
                     </ul>
@@ -74,10 +80,12 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
                 )}
 
                 <div class="flex gap-3 mt-auto">
+                  {/* These are navigation links. They have destinations and are not disableable controls. */}
                   <a
                     href={proyecto.github}
                     target="_blank"
-                    class="flex items-center gap-2 bg-[#1e293b] hover:bg-[#3B82F6] text-white px-4 py-2 rounded-lg transition-all duration-300 text-sm"
+                    aria-label={`Código de ${proyecto.titulo}`}
+                    class="project-action flex min-h-11 items-center gap-2 rounded-md border border-(--unslop-color-border) bg-(--unslop-color-interactive) px-4 py-2 text-sm text-(--unslop-color-text) transition-colors duration-(--unslop-duration) hover:border-(--unslop-color-accent) hover:bg-(--unslop-color-surface-elevated) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--unslop-color-focus) active:translate-y-px motion-reduce:transition-none motion-reduce:active:translate-y-0"
                   >
                     <Icon name="gitHub" size={18} />
                     Código
@@ -86,7 +94,8 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
                     <a
                       href={proyecto.demo}
                       target="_blank"
-                      class="flex items-center gap-2 bg-[#2563EB] hover:bg-[#2563EB] text-white px-4 py-2 rounded-lg transition-all duration-300 text-sm"
+                      aria-label={`Demo de ${proyecto.titulo}`}
+                      class="project-action flex min-h-11 items-center gap-2 rounded-md border border-(--unslop-color-border) bg-(--unslop-color-interactive) px-4 py-2 text-sm text-(--unslop-color-text) transition-colors duration-(--unslop-duration) hover:border-(--unslop-color-accent) hover:bg-(--unslop-color-surface-elevated) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--unslop-color-focus) active:translate-y-px motion-reduce:transition-none motion-reduce:active:translate-y-0"
                     >
                       <Icon name="demo" size={20} class="" />
                       Demo
@@ -94,7 +103,7 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
                   )}
                 </div>
               </div>
-            </div>
+            </article>
           ))
         }
       </div>
@@ -109,22 +118,3 @@ const fechaActualizacion = new Date().toLocaleDateString("es-ES");
     </main>
   </section>
 </Layout>
-
-<style>
-  .project-card::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2px;
-    background: #3b82f6;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 300ms ease;
-  }
-
-  .project-card:hover::after {
-    transform: scaleX(1);
-  }
-</style>
