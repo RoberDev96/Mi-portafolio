@@ -1,0 +1,57 @@
+name: Unslop UI audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unslop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Unslop audit
+        run: >-
+          npx -y unslop-mcp audit . --json
+          --ignore .vercel
+          --ignore node_modules
+          --ignore dist
+          --ignore .astro
+          > unslop-audit.json || true
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unslop-audit
+          path: unslop-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Fail if Unslop reports findings
+        if: always()
+        run: |
+          if [ ! -f unslop-audit.json ]; then
+            echo "Unslop did not produce unslop-audit.json"
+            exit 1
+          fi
+          finding_count=$(jq -er '(.findings // .violations) | if type == "array" then length else error("Unslop JSON has no findings/violations array") end' unslop-audit.json)
+          echo "Unslop findings: ${finding_count}"
+          if [ "$finding_count" -ne 0 ]; then
+            exit 1
+          fi
